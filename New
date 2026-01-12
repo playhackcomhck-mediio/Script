@@ -1,0 +1,75 @@
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local WelcomeLabel = Instance.new("TextLabel")
+local InvisBtn = Instance.new("TextButton")
+local Title = Instance.new("TextLabel")
+
+-- GUI Ana Ayarlar
+ScreenGui.Parent = game.CoreGui
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+MainFrame.Position = UDim2.new(0.4, 0, 0.4, 0)
+MainFrame.Size = UDim2.new(0, 200, 0, 120)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Visible = false -- Başta gizli, yazıdan sonra gelecek
+
+-- HOŞGELDİN YAZISI (Fashion Welcome)
+WelcomeLabel.Parent = ScreenGui
+WelcomeLabel.Size = UDim2.new(1, 0, 0, 50)
+WelcomeLabel.Position = UDim2.new(0, 0, 0.2, 0)
+WelcomeLabel.Text = "Hello Welcome to fashion!"
+WelcomeLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+WelcomeLabel.TextSize = 30
+WelcomeLabel.BackgroundTransparency = 1
+WelcomeLabel.Font = Enum.Font.SpecialElite
+
+-- Animasyon: Yazı 3 saniye sonra kaybolur ve menü gelir
+task.wait(3)
+WelcomeLabel:Destroy()
+MainFrame.Visible = true
+
+-- Menü Başlığı
+Title.Parent = MainFrame
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Text = "c3real Fashion"
+Title.TextColor3 = Color3.fromRGB(255, 215, 0)
+Title.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+
+-- GÖRÜNMEZLİK BUTONU
+InvisBtn.Parent = MainFrame
+InvisBtn.Size = UDim2.new(0.9, 0, 0, 50)
+InvisBtn.Position = UDim2.new(0.05, 0, 0.4, 0)
+InvisBtn.Text = "Turn on invisibility"
+InvisBtn.BackgroundColor3 = Color3.fromRGB(100, 0, 255)
+InvisBtn.TextColor3 = Color3.new(1, 1, 1)
+InvisBtn.TextSize = 16
+
+-- Görünmezlik Mantığı
+local invisible = false
+InvisBtn.MouseButton1Click:Connect(function()
+    local char = game.Players.LocalPlayer.Character
+    if char then
+        invisible = not invisible
+        
+        -- Görünmezlik Durumuna Göre Ayarla
+        local transparency = invisible and 1 or 0
+        InvisBtn.Text = invisible and "Turn off invisibility" or "Turn on invisibility"
+        InvisBtn.BackgroundColor3 = invisible and Color3.fromRGB(200, 0, 0) or Color3.fromRGB(100, 0, 255)
+
+        for _, part in pairs(char:GetDescendants()) do
+            if part:IsA("BasePart") or part:IsA("Decal") then
+                if part.Name ~= "HumanoidRootPart" then
+                    part.Transparency = transparency
+                end
+            end
+        end
+        
+        -- Aksesuarları (Şapka, Saç vb.) gizle
+        for _, v in pairs(char:GetChildren()) do
+            if v:IsA("Accessory") and v:FindFirstChild("Handle") then
+                v.Handle.Transparency = transparency
+            end
+        end
+    end
+end)
